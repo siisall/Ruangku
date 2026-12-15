@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build artefacts
+dist/
+build/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# Env files
+# `.env` is the committed source-of-truth template with blank secret values.
+# Local values live in `test.env` (gitignored) — copy `.env` once and fill in.
+test.env
+# Per-app secret overrides (real values). The `.env.production` files in
+# apps/* are committed templates with blank secrets; these are not.
+.env*.local
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+playwright/.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Misc
+*.pem
+.vercel
+.cache/
+tmp/
+
+# Secrets — never commit
+# Firebase Admin SDK service-account JSON files (downloaded from Firebase
+# Console → Project settings → Service accounts).
+*-firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+# Vercel bundle of the API (pnpm --filter @ruangku/api build:vercel)
+apps/api/index.mjs
+apps/api/index.mjs.map

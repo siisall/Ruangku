@@ -1,0 +1,7 @@
+{
+  "extends": "@ruangku/tsconfig/base.json",
+  "include": ["src/**/*"],
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}

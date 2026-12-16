@@ -1,0 +1,4 @@
+{
+  "extends": "@ruangku/tsconfig/base.json",
+  "include": ["src/**/*"]
+}

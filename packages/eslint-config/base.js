@@ -1,7 +1,7 @@
-// Shared ESLint base for Ruangku workspaces. Avoids
-// `recommendedTypeChecked` — strict `tsc` is the real type-safety gate, and
-// typed lint rules are noisy in Express controllers where `req.body` is
-// Zod-validated upstream (the lint cannot see through the validation).
+// Konfigurasi dasar ESLint bersama untuk workspace Ruangku. Sengaja tidak memakai
+// `recommendedTypeChecked` — `tsc` strict adalah gerbang utama keamanan tipe, dan
+// aturan lint berbasis tipe terlalu berisik di controller Express karena `req.body`
+// divalidasi oleh Zod di layer sebelumnya (lint tidak bisa membaca validasi tersebut).
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";

@@ -1,9 +1,8 @@
-// Root ESLint flat config (ESLint 9). Lightweight by design: workspace
-// packages extend `@ruangku/eslint-config` with their own settings. Running
-// ESLint from the repo root may touch files across workspaces; type-aware
-// rules would need one merged project that doesn't exist, so we stick to
-// plain `recommended` here. Strict `tsc` per workspace is the real
-// type-safety gate.
+// Konfigurasi ESLint root (flat config). Dibuat ringan: setiap package
+// workspace meng-extend `@ruangku/eslint-config` dengan aturannya sendiri.
+// Menjalankan ESLint dari root bisa menyentuh banyak workspace; aturan berbasis
+// tipe (type-aware) butuh satu project gabungan yang belum ada, jadi di sini
+// cukup pakai `recommended`. Pengecekan tipe ketat tetap lewat `tsc` di tiap workspace.
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 

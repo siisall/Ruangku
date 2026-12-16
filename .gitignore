@@ -2,19 +2,19 @@
 node_modules/
 .pnpm-store/
 
-# Build artefacts
+# File build artifacts
 dist/
 build/
 .next/
 .turbo/
 *.tsbuildinfo
 
-# Env files
-# `.env` is the committed source-of-truth template with blank secret values.
-# Local values live in `test.env` (gitignored) — copy `.env` once and fill in.
+# File env
+# `.env` adalah template sumber utama yang di-commit dengan nilai secret kosong.
+# Nilai lokal disimpan di `test.env` (di-ignore git) — salin `.env` sekali lalu isi.
 test.env
-# Per-app secret overrides (real values). The `.env.production` files in
-# apps/* are committed templates with blank secrets; these are not.
+# Override secret per-app (nilai asli). File `.env.production` di
+# apps/* adalah template dengan secret kosong; file di bawah ini tidak di-commit.
 .env*.local
 # Logs
 *.log
@@ -30,7 +30,7 @@ playwright-report/
 test-results/
 playwright/.cache/
 
-# OS files
+# File OS
 .DS_Store
 Thumbs.db
 
@@ -40,18 +40,18 @@ Thumbs.db
 !.vscode/settings.json
 .idea/
 
-# Misc
+# Lain-lain
 *.pem
 .vercel
 .cache/
 tmp/
 
-# Secrets — never commit
-# Firebase Admin SDK service-account JSON files (downloaded from Firebase
+# Secret — jangan pernah di-commit
+# File JSON service-account Firebase Admin SDK (diunduh dari Firebase
 # Console → Project settings → Service accounts).
 *-firebase-adminsdk-*.json
 google-services.json
 GoogleService-Info.plist
-# Vercel bundle of the API (pnpm --filter @ruangku/api build:vercel)
+# Bundle Vercel untuk API (pnpm --filter @ruangku/api build:vercel)
 apps/api/index.mjs
 apps/api/index.mjs.map

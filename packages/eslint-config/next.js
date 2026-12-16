@@ -11,8 +11,8 @@ export const nextConfig = tseslint.config(...baseConfig, {
     globals: { ...globals.browser, ...globals.node },
   },
   plugins: {
-    // eslint-plugin-react still calls context APIs that ESLint 10 removed;
-    // @eslint/compat restores them until the plugin supports ESLint 10.
+    // eslint-plugin-react masih memanggil API context yang sudah dihapus di ESLint 10;
+    // @eslint/compat memulihkannya sampai plugin tersebut mendukung ESLint 10.
     react: fixupPluginRules(reactPlugin),
     "react-hooks": reactHooks,
     "@next/next": nextPlugin,

@@ -1,8 +1,8 @@
 import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 
-// in-memory v1. Dev gets a more generous limit so a tight Fast
-// Refresh / Strict Mode loop doesn't  429 the silent /auth/refresh during
-// debugging. Prod stays strict.
+// in-memory v1. Dev mendapat batas lebih longgar agar loop cepat Fast
+// Refresh / Strict Mode tidak memicu 429 pada /auth/refresh saat debugging.
+// Prod tetap ketat.
 const IS_PROD = process.env.NODE_ENV === "production";
 
 export const authRateLimit = rateLimit({
@@ -18,8 +18,8 @@ export const generalRateLimit = rateLimit({
   limit: 120,
   standardHeaders: "draft-7",
   legacyHeaders: false,
-  // Signed-in users are limited per account; others per IP (IPv6 addresses
-  // grouped by subnet via ipKeyGenerator, as express-rate-limit 8 requires).
+  // User yang sudah login dibatasi per akun; lainnya per IP (alamat IPv6
+  // dikelompokkan per subnet via ipKeyGenerator, sesuai syarat express-rate-limit 8).
   keyGenerator: (req) => req.ctx?.userId.toString() ?? ipKeyGenerator(req.ip ?? "anonymous"),
   message: { success: false, error: { code: "RATE_LIMITED", message: "Too many requests." } },
 });

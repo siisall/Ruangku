@@ -28,9 +28,9 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   res.status(500).json(fail("INTERNAL_ERROR", "Something went wrong", undefined, requestId));
 };
 
-// Mongo duplicate-key errors (code 11000) come from the unique
-// indexes - admission number, employee ID, subject code, class/section name.
-// They are a user mistake, not a server fault, so they surface as 409.
+// Error duplicate-key Mongo (kode 11000) berasal dari unique index —
+// nomor induk siswa, ID pegawai, kode mapel, nama kelas/rombel.
+// Ini kesalahan input user, bukan kesalahan server, jadi dikembalikan sebagai 409.
 const FIELD_LABELS: Record<string, string> = {
   admissionNumber: "admission number",
   employeeId: "employee ID",

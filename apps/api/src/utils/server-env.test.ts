@@ -1,4 +1,4 @@
-// Packages/config has no test runner of its own; its parser is checked here.
+// packages/config tidak punya test runner sendiri; parser-nya diuji di sini.
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { envBoolean } from "@ruangku/config/server";

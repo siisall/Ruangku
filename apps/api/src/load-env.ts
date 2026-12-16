@@ -1,18 +1,18 @@
-// Loads environment files before anything else reads process.env. Import it
-// first, as a side effect: `import "./load-env.js";` — ES modules evaluate
-// imports before the importing file's own code, so calling dotenv inline in
-// the entry file would run after every other module had already loaded.
+// Memuat file environment sebelum kode lain membaca process.env. Import file ini
+// paling pertama sebagai side effect: `import "./load-env.js";` — ES module
+// mengevaluasi import sebelum kode di file pemanggilnya, jadi memanggil dotenv
+// langsung di file entry akan telat karena module lain sudah terlanjur dimuat.
 //
-// dotenv never overwrites a key that is already set, so the first file that
-// defines a key wins, and variables set by the host (Render, Railway, CI)
-// beat every file.
+// dotenv tidak pernah menimpa key yang sudah ter-set, jadi file pertama yang
+// mendefinisikan key yang menang, dan variabel dari host (Render, Railway, CI)
+// mengalahkan semua file.
 //
-//   production   apps/api/.env.production.local  (gitignored: real secrets)
-//                apps/api/.env.production        (committed: API keys, blank secrets)
-//   development  test.env                       (gitignored: local secrets)
-//                .env                            (committed: full template)
+//   production   apps/api/.env.production.local  (di-ignore git: secret asli)
+//                apps/api/.env.production        (di-commit: API key, secret kosong)
+//   development  test.env                       (di-ignore git: secret lokal)
+//                .env                            (di-commit: template lengkap)
 //
-// Paths resolve from this file, so it works from src/ (tsx) and dist/ (node).
+// Path di-resolve dari file ini, sehingga jalan dari src/ (tsx) maupun dist/ (node).
 
 import { config } from "dotenv";
 import { fileURLToPath } from "node:url";

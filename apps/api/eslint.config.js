@@ -3,12 +3,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    // Config files live outside tsconfig.json's `include` glob, so the typed Eslint projectservice can't resolve them. Skip the rather than widening the project - they're plain config files and don't need typed linting.
+    // File config berada di luar glob `include` tsconfig.json, jadi projectService ESLint
+    // bertipe tidak bisa me-resolve-nya. Lewati saja daripada memperluas project — ini hanya
+    // file config biasa dan tidak butuh typed linting.
     ignores: [
       "dist/**",
       "eslint.config.js",
       "vitest.config.ts",
-      // Build script (plain mode) and the Vercel bundle it writes.
+      // Script build (mode plain) dan bundle Vercel yang dihasilkannya.
       "scripts/**",
       "index.mjs",
       "src/vercel-assets.cjs",

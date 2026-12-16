@@ -1,5 +1,5 @@
-// STAGED — the database connect, role seeding and index sync arrive in the next parts.
-import "./load-env.js"; // must stay first: loads env files before other modules read them
+// BERTAHAP — koneksi database, seeding role, dan sinkronisasi index akan ditambahkan di bagian berikutnya.
+import "./load-env.js"; // harus tetap paling atas: memuat file env sebelum module lain membacanya
 
 import { loadServerEnv } from "@ruangku/config/server";
 import { buildApp } from "./app.js";
@@ -10,7 +10,7 @@ async function main(): Promise<void> {
 
   const app = buildApp(env);
   const server = app.listen(env.API_PORT, () => {
-    logger.info({ port: env.API_PORT, env: env.NODE_ENV }, "Schola API listening");
+    logger.info({ port: env.API_PORT, env: env.NODE_ENV }, "Ruangku API listening");
   });
   server.on("error", (err: NodeJS.ErrnoException) => {
     if (err.code === "EADDRINUSE") {

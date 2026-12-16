@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* global process, console */
-// Runs before `pnpm dev`. Checks that the ports the three apps need are free,
-// and names whatever already holds one — usually an earlier `pnpm dev` that
-// is still running in another terminal. Without this, the second copy of an
-// app dies on start-up and Turborepo shuts the other apps down with it.
+// Dijalankan sebelum `pnpm dev`. Memastikan port yang dibutuhkan ketiga app kosong,
+// dan menyebutkan proses yang sedang memakainya — biasanya `pnpm dev` sebelumnya
+// yang masih berjalan di terminal lain. Tanpa ini, app kedua langsung mati saat
+// start-up dan Turborepo ikut mematikan app lainnya.
 //
 //   web  (apps/web)  → 3000
 //   api  (apps/api)  → API_PORT, default 8000
 //   docs (apps/docs) → 3002
 //
-// Set SKIP_PORT_CHECK=1 to skip it.
+// Set SKIP_PORT_CHECK=1 untuk melewati pengecekan ini.
 
 import { execFileSync } from "node:child_process";
 import net from "node:net";
@@ -22,7 +22,7 @@ const PORTS = [
   { port: 3002, app: "docs (apps/docs)" },
 ];
 
-/** True when something accepts connections on the port (IPv4 or IPv6 loopback). */
+/** Bernilai true jika ada proses yang menerima koneksi di port tersebut (loopback IPv4 atau IPv6). */
 function inUse(port) {
   const probe = (host) =>
     new Promise((resolve) => {
@@ -41,7 +41,7 @@ function inUse(port) {
   return Promise.all([probe("127.0.0.1"), probe("::1")]).then((r) => r.some(Boolean));
 }
 
-/** "node (pid 123): next-server …" via lsof, where available. */
+/** "node (pid 123): next-server …" melalui lsof, jika tersedia. */
 function holder(port) {
   try {
     const pids = execFileSync("lsof", ["-t", `-iTCP:${port}`, "-sTCP:LISTEN"], { encoding: "utf8" })
@@ -53,7 +53,7 @@ function holder(port) {
       try {
         cmd = execFileSync("ps", ["-o", "command=", "-p", pid], { encoding: "utf8" }).trim();
       } catch {
-        /* process gone */
+        /* proses sudah berhenti */
       }
       return { pid, cmd: cmd.length > 110 ? `${cmd.slice(0, 107)}…` : cmd };
     });

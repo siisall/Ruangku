@@ -1,5 +1,5 @@
-// Locale + currency formatting helpers. default = USD / en-US
-// callers pass per-tenant overrides where available.
+// Helper format locale + mata uang. default = USD / en-US
+// pemanggil bisa mengirim override per-tenant jika tersedia.
 
 export interface Locale {
   locale: string;
@@ -21,13 +21,13 @@ export function formatDate(d: Date, locale: Locale = DEFAULT_LOCALE): string {
 }
 
 export function monthName(month: number, locale: Locale = DEFAULT_LOCALE): string {
-  // month is 1-12.
+  // month bernilai 1-12.
   const d = new Date(2000, month - 1, 1);
   return new Intl.DateTimeFormat(locale.locale, { month: "long" }).format(d);
 }
 
-// Payment methods as stored (fee payments, salary records) → the words a
-// receipt or payslip prints. Unknown values fall back to "snake_case" → "Snake case".
+// Metode pembayaran seperti yang tersimpan (pembayaran SPP, slip gaji) → teks yang
+// dicetak di kuitansi atau slip gaji. Nilai tak dikenal jatuh ke "snake_case" → "Snake case".
 const PAYMENT_METHOD_LABELS: Record<string, string> = {
   cash: "Cash",
   bank_transfer: "Bank transfer",

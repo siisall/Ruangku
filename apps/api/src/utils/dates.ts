@@ -1,4 +1,4 @@
-// UTC day helpers. Attendance dates are stored at 00:00 UTC.
+// Helper hari UTC. Tanggal absensi disimpan pada pukul 00:00 UTC.
 
 export function startOfDayUtc(d: Date): Date {
   const x = new Date(d);
@@ -6,7 +6,7 @@ export function startOfDayUtc(d: Date): Date {
   return x;
 }
 
-/** Inclusive [from, to] range in whole UTC days; defaults to the last `days` days. */
+/** Rentang inklusif [from, to] dalam satuan hari UTC penuh; default `days` hari terakhir. */
 export function dayRange(from: Date | undefined, to: Date | undefined, days = 90) {
   const end = startOfDayUtc(to ?? new Date());
   const start = from ? startOfDayUtc(from) : new Date(end.getTime() - (days - 1) * 86_400_000);
@@ -14,11 +14,10 @@ export function dayRange(from: Date | undefined, to: Date | undefined, days = 90
 }
 
 /**
- * An academic year's range cut off at today (whole UTC days). Attendance can
- * be dated ahead — approved leave writes "excused" days in advance — and
- * days that haven't happened yet must not count towards a rate. Used by the
- * report card and the student/parent dashboards so they agree with the
- * attendance tab, which never looks past today.
+ * Rentang tahun ajaran yang dipotong hingga hari ini (hari UTC penuh). Absensi bisa
+ * bertanggal ke depan — izin yang disetujui menulis hari "excused" di muka — dan
+ * hari yang belum terjadi tidak boleh dihitung ke rasio. Dipakai oleh rapor
+ * dan dashboard siswa/orang tua agar sinkron dengan tab absensi yang tidak pernah melihat lewat hari ini.
  */
 export function yearToDateRange(start: Date, end: Date, now = new Date()) {
   const today = startOfDayUtc(now);
@@ -26,9 +25,9 @@ export function yearToDateRange(start: Date, end: Date, now = new Date()) {
 }
 
 /**
- * Mongo filter for a `from`-`to` date filter where both ends are whole UTC
- * days: `to` covers that entire day (a `to` of 2026-11-07 keeps everything
- * written on the 7th), so the upper bound is the next day's midnight, exclusive.
+ * Filter Mongo untuk rentang tanggal `from`-`to` di mana kedua ujungnya adalah hari UTC penuh:
+ * `to` mencakup seluruh hari tersebut (`to` = 2026-11-07 tetap menyertakan semua data
+ * yang ditulis pada tanggal 7), sehingga batas atasnya adalah tengah malam hari berikutnya (eksklusif).
  */
 export function inclusiveDayFilter(
   from: Date | undefined,

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Lexend, Merriweather, Ubuntu_Mono } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { APP_NAME, APP_URL, TWITTER_HANDLE } from "@/lib/seo";
@@ -113,7 +114,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground min-h-dvh antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Toaster richColors position="top-right" />
+        </ThemeProvider>
         <JsonLd json={organizationLd} />
       </body>
     </html>

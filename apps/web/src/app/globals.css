@@ -28,7 +28,7 @@
   --info: oklch(0.65 0.13 230);
   --indigo: oklch(0.3664 0.1767 273.7);
   --indigo-deep: oklch(0.32 0.14 274);
-  /* Bodi laptop pada logo. Tetap deep indigo di kedua tema. */
+  /* Warna indigo utama untuk brand/logo. Tetap deep indigo di kedua tema. */
   --logo: oklch(0.3664 0.1767 273.7);
 
   --border: oklch(0.9128 0 0);

@@ -1,4 +1,4 @@
-// Helper format locale + mata uang. default = USD / en-US
+// Helper format locale + mata uang. default = IDR / id-ID
 // pemanggil bisa mengirim override per-tenant jika tersedia.
 
 export interface Locale {
@@ -6,13 +6,13 @@ export interface Locale {
   currency: string;
 }
 
-export const DEFAULT_LOCALE: Locale = { locale: "en-US", currency: "USD" };
+export const DEFAULT_LOCALE: Locale = { locale: "id-ID", currency: "IDR" };
 
 export function formatCurrency(amount: number, locale: Locale = DEFAULT_LOCALE): string {
   return new Intl.NumberFormat(locale.locale, {
     style: "currency",
     currency: locale.currency,
-    minimumFractionDigits: 2,
+    minimumFractionDigits: 0,
   }).format(amount);
 }
 

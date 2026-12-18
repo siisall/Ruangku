@@ -10,8 +10,8 @@ build/
 *.tsbuildinfo
 
 # File env
-# `.env` adalah template sumber utama yang di-commit dengan nilai secret kosong.
-# Nilai lokal disimpan di `test.env` (di-ignore git) — salin `.env` sekali lalu isi.
+# `.env` dan `test.env` di-ignore agar tidak ikut ter-push ke GitHub.
+.env
 test.env
 # Override secret per-app (nilai asli). File `.env.production` di
 # apps/* adalah template dengan secret kosong; file di bawah ini tidak di-commit.

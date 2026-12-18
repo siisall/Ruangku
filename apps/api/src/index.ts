@@ -1,12 +1,15 @@
-// BERTAHAP — koneksi database, seeding role, dan sinkronisasi index akan ditambahkan di bagian berikutnya.
+// BERTAHAP — seeding role dan pengecekan index akan ditambahkan di bagian berikutnya.
 import "./load-env.js"; // harus tetap paling atas: memuat file env sebelum module lain membacanya
 
 import { loadServerEnv } from "@ruangku/config/server";
+import { connectDb } from "@ruangku/db";
 import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
+  await connectDb(env.MONGODB_URI);
+  logger.info({ uri: redactUri(env.MONGODB_URI) }, "mongodb connected");
 
   const app = buildApp(env);
   const server = app.listen(env.API_PORT, () => {
@@ -42,3 +45,7 @@ main().catch((err: unknown) => {
   logger.fatal({ err }, "failed to start");
   process.exit(1);
 });
+
+function redactUri(uri: string): string {
+  return uri.replace(/:\/\/([^:@]+):([^@]+)@/u, "://$1:***@");
+}

@@ -163,7 +163,7 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
       mongodb-memory-server:
-        specifier: ^11.3.0
+        specifier: ^11.5.0
         version: 11.5.0(bare-buffer@3.7.4)
       supertest:
         specifier: ^7.3.1

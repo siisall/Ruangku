@@ -1,10 +1,11 @@
-// BERTAHAP — seeding role dan pengecekan index akan ditambahkan di bagian berikutnya.
+// BERTAHAP — seeding role dan permission akan hadir di bagian role.
 import "./load-env.js"; // harus tetap paling atas: memuat file env sebelum module lain membacanya
 
 import { loadServerEnv } from "@ruangku/config/server";
 import { connectDb } from "@ruangku/db";
 import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
+import { ensureIndexesOnBoot } from "./services/db-indexes.js";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
@@ -25,6 +26,10 @@ async function main(): Promise<void> {
     }
     process.exit(1);
   });
+
+  // Hanya production (autoIndex dimatikan di sana): pastikan setiap index sudah ada.
+  // Idempoten dan non-blocking; hanya mencatat log, tidak pernah menghentikan API.
+  void ensureIndexesOnBoot(env);
 
   const shutdown = (signal: NodeJS.Signals): void => {
     logger.info({ signal }, "shutting down");

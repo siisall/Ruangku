@@ -1,4 +1,3 @@
-// BERTAHAP — seeding role dan permission akan hadir di bagian role.
 import "./load-env.js"; // harus tetap paling atas: memuat file env sebelum module lain membacanya
 
 import { loadServerEnv } from "@ruangku/config/server";
@@ -6,11 +5,21 @@ import { connectDb } from "@ruangku/db";
 import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
 import { ensureIndexesOnBoot } from "./services/db-indexes.js";
+import {
+  seedPermissions,
+  seedSuperAdminRole,
+  seedUserRole,
+  syncExistingTenantRoles,
+} from "./services/rbac/seed.js";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
   await connectDb(env.MONGODB_URI);
   logger.info({ uri: redactUri(env.MONGODB_URI) }, "mongodb connected");
+
+  // Idempoten: ringan dijalankan tiap boot; memastikan permission baru langsung aktif.
+  await seedPermissions();
+  await Promise.all([seedSuperAdminRole(), seedUserRole()]);
 
   const app = buildApp(env);
   const server = app.listen(env.API_PORT, () => {
@@ -30,6 +39,15 @@ async function main(): Promise<void> {
   // Hanya production (autoIndex dimatikan di sana): pastikan setiap index sudah ada.
   // Idempoten dan non-blocking; hanya mencatat log, tidak pernah menghentikan API.
   void ensureIndexesOnBoot(env);
+
+  // Sinkronkan permission default ke sekolah yang sudah ada secara non-blocking.
+  void syncExistingTenantRoles()
+    .then(({ schools }) => {
+      logger.info({ schools }, "existing tenant roles synced");
+    })
+    .catch((err: unknown) => {
+      logger.error({ err }, "failed to sync existing tenant roles");
+    });
 
   const shutdown = (signal: NodeJS.Signals): void => {
     logger.info({ signal }, "shutting down");

@@ -10,7 +10,6 @@ import { logger } from "./utils/logger.js";
 import { requestId } from "./middleware/request-id.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFound } from "./middleware/not-found.js";
-import { generalRateLimit } from "./middleware/rate-limit.js";
 
 import { healthRouter } from "./modules/health/health.routes.js";
 

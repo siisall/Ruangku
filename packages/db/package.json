@@ -10,7 +10,8 @@
     "./base": "./src/base.ts",
     "./crypto": "./src/crypto.ts",
     "./models": "./src/models/index.ts",
-    "./connection": "./src/connection.ts"
+    "./connection": "./src/connection.ts",
+    "./postgres": "./src/postgres/index.ts"
   },
   "scripts": {
     "lint": "eslint .",
@@ -19,7 +20,7 @@
     "db:migrate": "tsx src/postgres/migrate.ts"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@ruangku/types": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "mongoose": "^9.13.6"

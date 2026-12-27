@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import { afterAll, beforeAll, beforeEach } from "vitest";
 import type { Application } from "express";
 import { _resetMasterKeyCacheForTests } from "@ruangku/db";
+import { _resetEmailTransportForTests } from "../services/email/index.js";
 import { _clearSchoolStatusCacheForTests } from "../services/school-status.js";
 
 let mongo: MongoMemoryServer | null = null;
@@ -29,6 +30,7 @@ export async function startTestEnv(): Promise<{ app: Application }> {
   process.env.LOG_LEVEL = "error";
   delete process.env.RESEND_API_KEY;
   delete process.env.SMTP_HOST;
+  _resetEmailTransportForTests();
 
   if (!mongo) {
     mongo = await MongoMemoryServer.create();

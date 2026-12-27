@@ -12,6 +12,7 @@ import { errorHandler } from "./middleware/error-handler.js";
 import { notFound } from "./middleware/not-found.js";
 
 import { healthRouter } from "./modules/health/health.routes.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -21,20 +22,20 @@ export function buildApp(env: ServerEnv): Application {
 
   app.use(helmet());
 
-  // CORS — cross-origin in dev (web localhost:3000, api localhost:8000) and
-  // same-origin in prod (web rewrites /api/* to INTERNAL_API_URL on the same
-  // host). Explicit allowed/exposed headers so the
-  // x-csrf-token double-submit and x-request-id round-trip cleanly.
+  // CORS — cross-origin saat dev (web localhost:3000, api localhost:8000) dan
+  // same-origin saat prod (web me-rewrite /api/* ke INTERNAL_API_URL di host yang
+  // sama). Header allowed/exposed ditulis eksplisit agar double-submit x-csrf-token
+  // dan x-request-id berjalan mulus.
   const allowedOrigins = env.CORS_ORIGIN.split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   app.use(
     cors({
       origin: (origin, callback) => {
-        // Same-origin requests (no Origin header) and tools like curl are allowed.
+        // Request same-origin (tanpa header Origin) dan alat seperti curl diizinkan.
         if (!origin) return callback(null, true);
         if (allowedOrigins.includes(origin)) return callback(null, true);
-        return callback(new Error(`CORS: origin ${origin} is not allowed`));
+        return callback(new Error(`CORS: origin ${origin} tidak diizinkan`));
       },
       credentials: true,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -54,7 +55,7 @@ export function buildApp(env: ServerEnv): Application {
   );
 
   app.use(compression());
-  // Stripe signs the raw body. This route must run before express.json.
+  // Stripe memverifikasi raw body. Route ini harus berjalan sebelum express.json.
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
   app.use(cookieParser());
@@ -72,11 +73,11 @@ export function buildApp(env: ServerEnv): Application {
   );
 
   app.use("/api/v1/health", healthRouter);
-  // Phase 2 — tenant academic + people surfaces.
-  // Phase 3 — attendance, exams, grades, remarks.
-  // Phase 4 — finance.
-  // Phase 5 — reports, notifications, audit log, dashboard.
-  // modules.
+  app.use("/api/v1/auth", authRouter);
+  // Fase 2 — fitur akademik & data orang pada tenant.
+  // Fase 3 — kehadiran, ujian, nilai, dan catatan.
+  // Fase 4 — keuangan.
+  // Fase 5 — laporan, notifikasi, audit log, dan dashboard.
 
   app.use(notFound);
   app.use(errorHandler);

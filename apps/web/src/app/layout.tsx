@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Lexend, Merriweather, Ubuntu_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
+import { QueryProvider } from "@/providers/query-provider";
+import { AuthProvider } from "@/providers/auth-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { APP_NAME, APP_URL, TWITTER_HANDLE } from "@/lib/seo";
+import { env } from "@/lib/env";
 import "./globals.css";
 
 const lexend = Lexend({
@@ -84,6 +87,7 @@ export const metadata: Metadata = {
     : undefined,
   // Verifikasi situs AdSense. Meta tag saja tidak menampilkan iklan — script
   // iklan hanya dimuat di halaman marketing (components/seo/adsense.tsx).
+  other: env.ADSENSE_CLIENT ? { "google-adsense-account": env.ADSENSE_CLIENT } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -115,7 +119,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="bg-background text-foreground min-h-dvh antialiased">
         <ThemeProvider>
-          {children}
+          <QueryProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </QueryProvider>
           <Toaster richColors position="top-right" />
         </ThemeProvider>
         <JsonLd json={organizationLd} />

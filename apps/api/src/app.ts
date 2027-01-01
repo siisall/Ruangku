@@ -15,6 +15,12 @@ import { healthRouter } from "./modules/health/health.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { schoolsRouter } from "./modules/schools/schools.routes.js";
 import { schoolProfileRouter } from "./modules/schools/school-profile.routes.js";
+import { platformRouter } from "./modules/platform/platform.routes.js";
+import { adminTransferRouter } from "./modules/admin-transfer/admin-transfer.routes.js";
+import {
+  auditLogsRouter,
+  platformAuditLogsRouter,
+} from "./modules/audit-logs/audit-logs.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -78,6 +84,10 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/schools/current", schoolProfileRouter);
   app.use("/api/v1/schools", schoolsRouter);
+  app.use("/api/v1/platform/audit-logs", platformAuditLogsRouter);
+  app.use("/api/v1/platform", platformRouter);
+  app.use("/api/v1/admin-transfer", adminTransferRouter);
+  app.use("/api/v1/audit-logs", auditLogsRouter);
   // Fase 2 — fitur akademik & data orang pada tenant.
   // Fase 3 — kehadiran, ujian, nilai, dan catatan.
   // Fase 4 — keuangan.

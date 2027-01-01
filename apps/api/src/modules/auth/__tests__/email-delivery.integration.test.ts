@@ -125,7 +125,7 @@ describe("admin transfer", () => {
       .set("x-csrf-token", csrf)
       .send({ targetEmail: "pat@alpha.test" });
     expect(res.status).toBe(503);
-    expect(res.body.error.message).toMatch(/transfer wasn't started/u);
+    expect(res.body.error.message).toMatch(/transfer belum dimulai/u);
     expect(await SingleUseToken.countDocuments({ purpose: "admin_transfer" })).toBe(0);
     expect(await AuditLog.countDocuments({ action: "admin_transfer.initiate" })).toBe(0);
   });

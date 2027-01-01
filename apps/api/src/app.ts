@@ -13,6 +13,8 @@ import { notFound } from "./middleware/not-found.js";
 
 import { healthRouter } from "./modules/health/health.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { schoolsRouter } from "./modules/schools/schools.routes.js";
+import { schoolProfileRouter } from "./modules/schools/school-profile.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -74,6 +76,8 @@ export function buildApp(env: ServerEnv): Application {
 
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/auth", authRouter);
+  app.use("/api/v1/schools/current", schoolProfileRouter);
+  app.use("/api/v1/schools", schoolsRouter);
   // Fase 2 — fitur akademik & data orang pada tenant.
   // Fase 3 — kehadiran, ujian, nilai, dan catatan.
   // Fase 4 — keuangan.
